@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PONTE SOFT | شركة برمجيات احترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --bg-primary: #0b0b0b;
+            --bg-secondary: #0f0f0f;
+            --bg-card: #181f2a;
+            --bg-card-hover: #1d2635;
+            --bg-nav: rgba(11, 11, 11, 0.92);
+            --bg-input: #1f2a3a;
+            --text-primary: #e8edf5;
+            --text-secondary: #b6c9e0;
+            --text-muted: #8aa3c0;
+            --text-dark: #c0d2e8;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-hover: #0067b8;
+            --shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            --gradient-bg: radial-gradient(circle at 80% 20%, #142433, #0b0b0b 70%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --accent-color: #0067b8;
+            --accent-gradient: linear-gradient(135deg, #0067b8, #00509e);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #e8ecf1;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8f9fc;
+            --bg-nav: rgba(255, 255, 255, 0.92);
+            --bg-input: #e8ecf1;
+            --text-primary: #1a1a2e;
+            --text-secondary: #2d3a4a;
+            --text-muted: #5a6a7a;
+            --text-dark: #2d3a4a;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-hover: #0067b8;
+            --shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            --gradient-bg: radial-gradient(circle at 80% 20%, #d4e4f7, #f0f2f5 70%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: #fff;
+            padding: 0.8rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 103, 184, 0.35);
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 103, 184, 0.5);
+            background: linear-gradient(145deg, #0078d7, #00509e);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+        }
+        .btn-success:hover {
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(145deg, #34d399, #059669);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            box-shadow: none;
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, #9bb7e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0.5rem auto 2.5rem;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 999;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .nav-logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4ba0ff, #a0d0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo i {
+            -webkit-text-fill-color: var(--accent-color);
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: 0.3s;
+            font-size: 1rem;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== TOGGLE BUTTONS ===== */
+        .toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+        .toggle-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+        .toggle-btn i {
+            font-size: 0.9rem;
+        }
+        .lang-toggle {
+            min-width: 70px;
+            justify-content: center;
+        }
+        .theme-toggle {
+            min-width: 40px;
+            justify-content: center;
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .burger div {
+            width: 28px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            padding: 140px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-bg);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 103, 184, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .header-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .header-content h4 {
+            color: #6fa8dc;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .header-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        .header-content h1 span {
+            background: linear-gradient(135deg, var(--text-primary), #7ab7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-content p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 550px;
+            margin-bottom: 2.2rem;
+        }
+        .header-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+        .header-stats div {
+            text-align: center;
+        }
+        .header-stats h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .header-stats p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+        .header-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .header-image .card-illustration {
+            background: var(--bg-card);
+            border-radius: 32px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(4px);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .header-image .card-illustration i {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+        .header-image .card-illustration h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .header-image .card-illustration p {
+            color: var(--text-secondary);
+            margin: 0.5rem 0 1.2rem;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: rgba(0, 103, 184, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #7ab7ff;
+            border: 1px solid rgba(0, 103, 184, 0.3);
+        }
+
+        /* ===== FEATURES ===== */
+        #Features {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+            transition: background 0.3s ease;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            padding: 2rem 1.8rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: var(--card-shadow);
+            background: var(--bg-card-hover);
+        }
+        .feature-card .icon {
+            font-size: 2.4rem;
+            color: var(--accent-color);
+            margin-bottom: 1.2rem;
+        }
+        .feature-card h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+        .feature-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+        }
+        .feature-card a {
+            color: #6fa8dc;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+        .feature-card a:hover {
+            color: #a0d0ff;
+            gap: 12px;
+        }
+
+        /* ===== PRICING ===== */
+        #Pricing {
+            padding: 80px 0;
+            background: var(--bg-primary);
+            transition: background 0.3s ease;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--border-color);
+            transition: 0.35s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: var(--card-shadow);
+        }
+        .pricing-card.popular {
+            border-color: var(--accent-color);
+            background: var(--bg-card-hover);
+        }
+        .pricing-card.popular::before {
+            opacity: 1;
+        }
+        .pricing-card .popular-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .pricing-card h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 0.8rem 0 1.5rem;
+            color: var(--text-primary);
+        }
+        .pricing-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        .pricing-card ul {
+            list-style: none;
+            flex: 1;
+        }
+        .pricing-card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-card ul li i {
+            color: var(--accent-color);
+            width: 20px;
+        }
+        .pricing-card .btn {
+            margin-top: 2rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== NEWS ===== */
+        #News {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+        .main-news {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 2.2rem;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+        }
+        .main-news::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .main-news:hover::before {
+            opacity: 1;
+        }
+        .main-news:hover {
+            border-color: var(--border-hover);
+        }
+        .main-news .badge-new {
+            background: var(--success-color);
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .main-news .badge-hot {
+            background: var(--warning-color);
+            color: #1a1a2e;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        .main-news h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .main-news .meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .main-news p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        .main-news .app-preview {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .app-preview .app-item {
+            background: var(--bg-input);
+            padding: 1rem 1.8rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            cursor: default;
+            flex: 1;
+            min-width: 180px;
+        }
+        .app-preview .app-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+        .app-preview .app-item i {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+        .app-preview .app-item .info h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .app-preview .app-item .info span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .app-preview .app-item .status {
+            color: #4ade80;
+            font-size: 0.75rem;
+            background: rgba(74, 222, 128, 0.15);
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+        .app-preview .app-item .status-live {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.15);
+        }
+        .app-features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+        }
+        .app-features-list .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .app-features-list .feature-item i {
+            color: var(--success-color);
+        }
+        .news-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .news-sidebar .side-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+        }
+        .news-sidebar .side-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .news-sidebar .side-card:hover::before {
+            opacity: 1;
+        }
+        .news-sidebar .side-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+        .news-sidebar .side-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+        .news-sidebar .side-card .date {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .news-sidebar .side-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.4rem;
+        }
+        .news-sidebar .side-card .tag {
+            display: inline-block;
+            background: rgba(0, 103, 184, 0.2);
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #7ab7ff;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-primary);
+            padding: 60px 0 20px;
+            border-top: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-col p {
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 1rem 0;
+            line-height: 1.7;
+        }
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            transition: 0.3s;
+        }
+        .footer-col a:hover {
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+        .footer-col .address {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-col .address i {
+            color: var(--accent-color);
+            width: 20px;
+        }
+        .socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .socials a {
+            background: var(--bg-card);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: 0.3s;
+            font-size: 1.2rem;
+            border: 1px solid var(--border-color);
+        }
+        .socials a:hover {
+            background: var(--accent-color);
+            color: #fff;
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+        .reserved {
+            text-align: center;
+            padding-top: 2.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .header-grid { grid-template-columns: 1fr; text-align: center; }
+            .header-content h1 { font-size: 3rem; }
+            .header-content p { margin: 0 auto 2rem; }
+            .header-stats { justify-content: center; }
+            .news-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .app-features-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-nav);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                transform: translateY(-120%);
+                transition: 0.4s;
+                backdrop-filter: blur(8px);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .burger { display: flex; }
+            .header-content h1 { font-size: 2.4rem; }
+            .section-title { font-size: 2.2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr 1fr; }
+            .main-news h3 { font-size: 1.5rem; }
+            .app-preview .app-item { flex: 1 1 100%; }
+            .nav-controls .toggle-btn span { display: none; }
+            .lang-toggle { min-width: 40px; }
+        }
+        @media (max-width: 480px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .header-stats { flex-wrap: wrap; gap: 1.5rem; }
+            .container { padding: 0 1rem; }
+            .news-sidebar .side-card { padding: 1rem; }
+        }
+
+        /* ===== LTR Support ===== */
+        [dir="ltr"] .header-content h4 i.fa-arrow-left {
+            transform: rotate(180deg);
+        }
+        [dir="ltr"] .feature-card a i.fa-arrow-left {
+            transform: rotate(180deg);
+        }
+        [dir="ltr"] .main-news .meta {
+            flex-direction: row;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+    <div class="nav-logo">
+        <i class="fas fa-cubes"></i> PONTE SOFT
+    </div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#Home" data-key="home">الرئيسية</a></li>
+        <li><a href="#Features" data-key="features">الميزات</a></li>
+        <li><a href="#Pricing" data-key="pricing">الباقات</a></li>
+        <li><a href="#News" data-key="news">الأخبار</a></li>
+        <li><a href="#About" data-key="about">عن الشركة</a></li>
+        <li><a href="mailto:ponte9354@gmail.com" class="btn btn-outline" style="padding:0.4rem 1.2rem;font-size:0.9rem;" data-key="contact">تواصل</a></li>
+    </ul>
+    <div class="nav-controls">
+        <button class="toggle-btn lang-toggle" id="langToggle" aria-label="Toggle Language">
+            <i class="fas fa-globe"></i>
+            <span id="langLabel">عربي</span>
+        </button>
+        <button class="toggle-btn theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HEADER ===== -->
+<header id="Home">
+    <div class="container header-grid">
+        <div class="header-content">
+            <h4>
+                <i class="fas fa-arrow-left" style="margin-left:6px;"></i>
+                <span data-key="welcome">مبتكرون في عالم البرمجيات</span>
+            </h4>
+            <h1><span>PONTE SOFT</span> <br/><span data-key="slogan">حلول برمجية متكاملة</span></h1>
+            <p data-key="description">نقدم خدمات تطوير المواقع، تطبيقات الأندرويد و iOS، التصميم الاحترافي، وإصلاح الأكواد. شركتك الموثوقة لبناء المستقبل الرقمي.</p>
+            <a href="#Pricing" class="btn" data-key="start"><i class="fas fa-rocket" style="margin-left:8px;"></i> ابدأ مشروعك</a>
+            <div class="header-stats">
+                <div><h3>+50</h3><p data-key="projects">مشروع منجز</p></div>
+                <div><h3>+30</h3><p data-key="clients">عميل راضٍ</p></div>
+                <div><h3>+8</h3><p data-key="experience">سنوات خبرة</p></div>
+            </div>
+        </div>
+        <div class="header-image">
+            <div class="card-illustration">
+                <i class="fas fa-code"></i>
+                <h3 data-key="infra">بنية تحتية متطورة</h3>
+                <p data-key="infra_desc">نستخدم أحدث التقنيات مثل React, Node.js, Flutter, Swift لبناء حلول سريعة وآمنة.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <span class="tech-badge"><i class="fab fa-react"></i> React</span>
+                    <span class="tech-badge"><i class="fab fa-node"></i> Node</span>
+                    <span class="tech-badge"><i class="fab fa-swift"></i> Swift</span>
+                    <span class="tech-badge"><i class="fab fa-android"></i> Kotlin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===== FEATURES ===== -->
+<section id="Features">
+    <div class="container" style="text-align:center;">
+        <h2 class="section-title" data-key="features_title">ميزاتنا التنافسية</h2>
+        <p class="section-sub" data-key="features_sub">نقدم لك أكثر من مجرد برمجة، نقدم رؤية متكاملة لتطوير أعمالك.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-globe"></i></div>
+                <h4 data-key="webdev">تطوير مواقع ويب</h4>
+                <p data-key="webdev_desc">تصميم وبرمجة مواقع احترافية متجاوبة، متوافقة مع محركات البحث، وسريعة الأداء.</p>
+                <a href="mailto:yazansaher55@gmail.com" data-key="order">اطلب الخدمة <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-bug"></i></div>
+                <h4 data-key="bugfix">إصلاح الأخطاء البرمجية</h4>
+                <p data-key="bugfix_desc">فريق متخصص لتحليل وإصلاح الأكواد، تحسين الأداء، وحل الثغرات الأمنية.</p>
+                <a href="mailto:yazansaher55@gmail.com" data-key="order">اطلب الخدمة <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-palette"></i></div>
+                <h4 data-key="design">تصميم واجهات و هويات</h4>
+                <p data-key="design_desc">تصميم شعارات، هويات بصرية، وواجهات مستخدم (UI/UX) تعكس هوية علامتك.</p>
+                <a href="mailto:yazansaher55@gmail.com" data-key="order">اطلب الخدمة <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                <h4 data-key="mobile">تطبيقات الجوال</h4>
+                <p data-key="mobile_desc">تطبيقات أندرويد (APK, AAB) و iOS (IPA) بأعلى معايير الجودة والأداء.</p>
+                <a href="mailto:yazansaher55@gmail.com" data-key="order">اطلب الخدمة <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="Pricing">
+    <div class="container" style="text-align:center;">
+        <h2 class="section-title" data-key="pricing_title">باقات الأسعار</h2>
+        <p class="section-sub" data-key="pricing_sub">اختر الباقة التي تناسب مشروعك، واحصل على عرض مخصص حسب احتياجاتك.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card  popular">
+                <span class="popular-badge" data-key="popular">الأكثر طلباً</span>
+                <h4 data-key="web_pack">تطوير مواقع</h4>
+                <div class="price">$500 <small data-key="per_project">/ مشروع</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="web_p1">تصميم وبرمجة موقع كامل</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="web_p2">شعار احترافي</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="web_p3">تحسين SEO أساسي</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="web_p4">دعم تقني 30 يوم</span></li>
+                </ul>
+                <a href="mailto:yazansaher55@gmail.com" class="btn" data-key="order_now">اطلب الآن</a>
+            </div>
+            <div class="pricing-card">
+                
+                <h4 data-key="android_pack">تطوير أندرويد</h4>
+                <div class="price">$600 <small data-key="per_project">/ مشروع</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="android_p1">تطبيق APK + AAB</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="android_p2">تصميم UI/UX</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="android_p3">شعار و هوية</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="android_p4">رفع على متجر جوجل</span></li>
+                </ul>
+                <a href="mailto:yazansaher55@gmail.com" class="btn" data-key="order_now">اطلب الآن</a>
+            </div>
+            <div class="pricing-card">
+                <h4 data-key="ios_pack">تطوير iOS</h4>
+                <div class="price">$700 <small data-key="per_project">/ مشروع</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="ios_p1">تطبيق IPA احترافي</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="ios_p2">تصميم متوافق مع Swift</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="ios_p3">شعار و هوية</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-key="ios_p4">دعم ما بعد الإطلاق</span></li>
+                </ul>
+                <a href="mailto:yazansaher55@gmail.com" class="btn" data-key="order_now">اطلب الآن</a>
+            </div>
+        </div>
+        <p style="margin-top:2.5rem;color:var(--text-muted);" data-key="custom_services"><i class="fas fa-envelope" style="margin-left:8px;"></i> للخدمات المخصصة (تصميم، إصلاح، وغيرها) تواصل معنا عبر البريد الإلكتروني.</p>
+    </div>
+</section>
+
+<!-- ===== NEWS ===== -->
+<section id="News">
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+            <div>
+                <h2 class="section-title" style="margin-bottom:0;" data-key="news_title">أخبار الشركة</h2>
+                <p class="section-sub" style="margin:0.3rem 0 0;" data-key="news_sub">آخر التطورات والتطبيقات القادمة</p>
+            </div>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1.5rem;font-size:0.9rem;" data-key="view_all">عرض الكل <i class="fas fa-arrow-left" style="margin-right:6px;"></i></a>
+        </div>
+
+        <div class="news-grid">
+            <!-- ===== الخبر الرئيسي: تطبيق قشاقيش ===== -->
+            <div class="main-news" style="border-color:var(--success-color);">
+                <div>
+                    <span class="badge-hot" data-key="live_now"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-left:4px;"></i> متاح الآن</span>
+                    <span class="badge-new" data-key="new_app">تطبيق جديد</span>
+                </div>
+                <h3>قشاقيش <span style="color:var(--success-color);">Qashqish</span> – منصة البيع والشراء في سوريا</h3>
+                <div class="meta">
+                    <span><i class="far fa-calendar-alt"></i> <span data-key="date_main">16 يوليو 2026</span></span>
+                    <span><i class="fas fa-store"></i> <span data-key="available">متاح في جميع المحافظات السورية</span></span>
+                    <span><i class="fas fa-download"></i> <span data-key="downloads">+5,000 تحميل</span></span>
+                </div>
+                <p data-key="qashqish_desc"><strong>قشاقيش</strong> هو التطبيق الأول من نوعه في سوريا الذي يتيح لك البيع والشراء بسهولة وأمان تام، <strong>بدون الحاجة إلى عملة</strong> حيث يعتمد على نظام المقايضة والمبادلة المباشرة بين المستخدمين. متاح في جميع المحافظات السورية (دمشق، حلب، حمص، اللاذقية، درعا، وغيرها).</p>
+                
+                <div class="app-features-list">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f1">بيع وشراء بدون عملة – نظام المقايضة</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f2">آمن ومحمي بتقنيات التشفير</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f3">جميع المحافظات السورية</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f4">واجهة سهلة وبسيطة</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f5">تقييم المستخدمين لضمان الثقة</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> <span data-key="f6">دعم فني على مدار الساعة</span></div>
+                </div>
+
+                <div class="app-preview">
+                    <div class="app-item" style="border-color:var(--success-color);">
+                        <i class="fab fa-android" style="color:var(--success-color);"></i>
+                        <div class="info">
+                            <h5>قشاقيش</h5>
+                            <span>Android • APK</span>
+                        </div>
+                        <span class="status" style="color:var(--success-color);background:rgba(16,185,129,0.15);"><i class="fas fa-circle" style="font-size:0.4rem;vertical-align:middle;margin-left:4px;"></i> <span data-key="available_now"> Android قريباً </span></span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fab fa-apple" style="color:var(--accent-color);"></i>
+                        <div class="info">
+                            <h5>قشاقيش</h5>
+                            <span>iOS • قريباً</span>
+                        </div>
+                        <span class="status status-live"><i class="fas fa-clock" style="font-size:0.4rem;vertical-align:middle;margin-left:4px;"></i> <span data-key="coming_soon_ios">قريباً على iOS</span></span>
+                    </div>
+                </div>
+                <div style="margin-top:1.2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                    <a href="https://qshaqesh-1.onrender.com/index" class="btn btn-success" data-key="download_app"><i class="fas fa-download" style="margin-left:8px;"></i>ادخل الى التطبيق الان</a>
+                    <a href="https://qshaqesh-1.onrender.com/index" class="btn btn-outline" data-key="learn_more">تعرف أكثر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <!-- ===== القائمة الجانبية ===== -->
+            <div class="news-sidebar">
+             
+                
+                
+                <div class="side-card" style="border-color:var(--accent-color);background:var(--bg-card-hover);">
+                    <h4><i class="fas fa-star" style="color:#fbbf24;"></i> <span data-key="important">الأهم حالياً</span></h4>
+                    <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+                        <i class="fas fa-handshake" style="font-size:1.8rem;color:var(--success-color);"></i>
+                        <div>
+                            <h5 style="font-size:1.1rem;color:var(--text-primary);">قشاقيش</h5>
+                            <span style="color:var(--text-muted);font-size:0.85rem;" data-key="qashqish_tag">البيع والشراء في سوريا</span>
+                        </div>
+                    </div>
+                    <p style="margin-top:8px;font-size:0.95rem;color:var(--text-secondary);" data-key="qashqish_sidebar">تطبيق البيع والشراء الأول في سوريا. سهل، آمن، وبدون عمولة. متاح في جميع المحافظات.</p>
+                    <a href="https://qshaqesh-1.onrender.com/index" style="color:var(--success-color);font-weight:600;display:inline-block;margin-top:6px;" data-key="download_now">ادخل الان الى الموقع<i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="About">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="nav-logo" style="font-size:2rem;display:flex;align-items:center;gap:10px;">
+                    <i class="fas fa-cubes"></i> PONTE SOFT
+                </div>
+                <p data-key="footer_desc">شركة رائدة في مجال البرمجيات، نقدم حلولاً مبتكرة لتطوير الويب، التطبيقات، والتصميم. نؤمن بالتكنولوجيا التي تخدم الإنسان.</p>
+                <div class="socials">
+                    <a href="https://www.instagram.com/ponte.soft546?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="company">الشركة</h4>
+                <a href="#Home" data-key="home">الرئيسية</a>
+                <a href="#Features" data-key="features">الميزات</a>
+                <a href="#Pricing" data-key="pricing">الباقات</a>
+                <a href="#News" data-key="news">الأخبار</a>
+                <a href="#About" data-key="about">من نحن</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="services">الخدمات</h4>
+                <a href="#" data-key="webdev">تطوير ويب</a>
+                <a href="#" data-key="android">تطبيقات أندرويد</a>
+                <a href="#" data-key="ios">تطبيقات iOS</a>
+                <a href="#" data-key="design">تصميم و هوية</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="contact_us">تواصل</h4>
+                <a href="mailto:yazansaher55@gmail.com"><i class="fas fa-envelope" style="margin-left:8px;"></i>yazansaher55@gmail.com</a>
+                <div class="address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-key="location">سوريا، دمشق</span>
+                </div>
+            </div>
+        </div>
+        <div class="reserved">
+            <i class="far fa-copyright"></i> 2025 PONTE SOFT. <span data-key="rights">جميع الحقوق محفوظة.</span>
+            <span style="display:inline-block;margin-right:1.5rem;color:var(--text-muted);" data-key="made_in">صنع في سوريا 🇸🇾</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+    // ===== BURGER MENU =====
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // ===== THEME TOGGLE =====
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    let currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.className = 'fas fa-sun';
+    } else {
+        themeIcon.className = 'fas fa-moon';
+    }
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (current === 'light') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.className = 'fas fa-moon';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.className = 'fas fa-sun';
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // ===== LANGUAGE TOGGLE =====
+    const langToggle = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+    let currentLang = localStorage.getItem('lang') || 'ar';
+
+    const translations = {
+        ar: {
+            home: 'الرئيسية', features: 'الميزات', pricing: 'الباقات', news: 'الأخبار',
+            about: 'عن الشركة', contact: 'تواصل', welcome: 'مبتكرون في عالم البرمجيات',
+            slogan: 'حلول برمجية متكاملة',
+            description: 'نقدم خدمات تطوير المواقع، تطبيقات الأندرويد و iOS، التصميم الاحترافي، وإصلاح الأكواد. شركتك الموثوقة لبناء المستقبل الرقمي.',
+            start: 'ابدأ مشروعك', projects: 'مشروع منجز', clients: 'عميل راضٍ',
+            experience: 'سنوات خبرة', infra: 'بنية تحتية متطورة',
+            infra_desc: 'نستخدم أحدث التقنيات مثل React, Node.js, Flutter, Swift لبناء حلول سريعة وآمنة.',
+            features_title: 'ميزاتنا التنافسية',
+            features_sub: 'نقدم لك أكثر من مجرد برمجة، نقدم رؤية متكاملة لتطوير أعمالك.',
+            webdev: 'تطوير مواقع ويب',
+            webdev_desc: 'تصميم وبرمجة مواقع احترافية متجاوبة، متوافقة مع محركات البحث، وسريعة الأداء.',
+            bugfix: 'إصلاح الأخطاء البرمجية',
+            bugfix_desc: 'فريق متخصص لتحليل وإصلاح الأكواد، تحسين الأداء، وحل الثغرات الأمنية.',
+            design: 'تصميم واجهات و هويات',
+            design_desc: 'تصميم شعارات، هويات بصرية، وواجهات مستخدم (UI/UX) تعكس هوية علامتك.',
+            mobile: 'تطبيقات الجوال',
+            mobile_desc: 'تطبيقات أندرويد (APK, AAB) و iOS (IPA) بأعلى معايير الجودة والأداء.',
+            order: 'اطلب الخدمة',
+            pricing_title: 'باقات الأسعار',
+            pricing_sub: 'اختر الباقة التي تناسب مشروعك، واحصل على عرض مخصص حسب احتياجاتك.',
+            web_pack: 'تطوير مواقع', per_project: '/ مشروع',
+            web_p1: 'تصميم وبرمجة موقع كامل', web_p2: 'شعار احترافي',
+            web_p3: 'تحسين SEO أساسي', web_p4: 'دعم تقني 30 يوم',
+            android_pack: 'تطوير أندرويد',
+            android_p1: 'تطبيق APK + AAB', android_p2: 'تصميم UI/UX',
+            android_p3: 'شعار و هوية', android_p4: 'رفع على متجر جوجل',
+            ios_pack: 'تطوير iOS',
+            ios_p1: 'تطبيق IPA احترافي', ios_p2: 'تصميم متوافق مع Swift',
+            ios_p3: 'شعار و هوية', ios_p4: 'دعم ما بعد الإطلاق',
+            order_now: 'اطلب الآن', popular: 'الأكثر طلباً',
+            custom_services: 'للخدمات المخصصة (تصميم، إصلاح، وغيرها) تواصل معنا عبر البريد الإلكتروني.',
+            news_title: 'أخبار الشركة',
+            news_sub: 'آخر التطورات والتطبيقات القادمة',
+            view_all: 'عرض الكل',
+            live_now: 'متاح الآن',
+            new_app: 'تطبيق جديد',
+            date_main: '16 يوليو 2026',
+            available: 'متاح في جميع المحافظات السورية',
+            downloads: 'قريباً',
+            qashqish_desc: 'قشاقيش هو التطبيق الأول من نوعه في سوريا الذي يتيح لك البيع والشراء بسهولة وأمان تام، بدون الحاجة إلى عملة حيث يعتمد على نظام المقايضة والمبادلة المباشرة بين المستخدمين. متاح في جميع المحافظات السورية (دمشق، حلب، حمص، اللاذقية، درعا، وغيرها).',
+            f1: 'بيع وشراء بدون عملة – نظام المقايضة',
+            f2: 'آمن ومحمي بتقنيات التشفير',
+            f3: 'جميع المحافظات السورية',
+            f4: 'واجهة سهلة وبسيطة',
+            f5: 'تقييم المستخدمين لضمان الثقة',
+            f6: 'دعم فني على مدار الساعة',
+            available_now: 'قريباً',
+            coming_soon_ios: 'قريباً على iOS',
+            download_app: 'ادخل التطبيق  الان',
+            learn_more: 'تعرف أكثر',
+            ai_news: 'تطبيق PONTE AI',
+            date2: '15 يوليو 2026',
+            ai_sidebar: 'تطبيق الذكاء الاصطناعي الأول من PONTE SOFT قيد التطوير النهائي.',
+            developing_tag: 'قيد التطوير',
+            cloud_news: 'PONTE Cloud',
+            date3: '12 يوليو 2026',
+            cloud_sidebar: 'خدمة تخزين سحابي آمنة مع تشفير كامل. الإصدار التجريبي قريباً.',
+            cloud_tag: 'سحابة',
+            shop_news: 'PONTE Shop v2.0',
+            date4: '10 يوليو 2026',
+            shop_sidebar: 'تحديث كبير لمنصة المتاجر الإلكترونية مع دفع بالعملات الرقمية.',
+            update_tag: 'تحديث',
+            important: 'الأهم حالياً',
+            qashqish_tag: 'البيع والشراء في سوريا',
+            qashqish_sidebar: 'تطبيق المقايضة الأول في سوريا. سهل، آمن، وبدون عملة. متاح في جميع المحافظات.',
+            download_now: 'تحميل الآن',
+            footer_desc: 'شركة رائدة في مجال البرمجيات، نقدم حلولاً مبتكرة لتطوير الويب، التطبيقات، والتصميم. نؤمن بالتكنولوجيا التي تخدم الإنسان.',
+            company: 'الشركة', services: 'الخدمات', contact_us: 'تواصل',
+            location: 'سوريا، دمشق',
+            rights: 'جميع الحقوق محفوظة.',
+            made_in: 'صنع في سوريا 🇸🇾',
+            android: 'تطبيقات أندرويد',
+            ios: 'تطبيقات iOS'
+        },
+        en: {
+            home: 'Home', features: 'Features', pricing: 'Pricing', news: 'News',
+            about: 'About', contact: 'Contact', welcome: 'Innovators in Software',
+            slogan: 'Integrated Software Solutions',
+            description: 'We provide website development, Android & iOS apps, professional design, and code fixes. Your trusted company for building the digital future.',
+            start: 'Start Your Project', projects: 'Projects Done', clients: 'Happy Clients',
+            experience: 'Years Experience', infra: 'Advanced Infrastructure',
+            infra_desc: 'We use the latest technologies like React, Node.js, Flutter, Swift to build fast and secure solutions.',
+            features_title: 'Our Competitive Features',
+            features_sub: 'We offer more than just coding – a complete vision for your business growth.',
+            webdev: 'Web Development',
+            webdev_desc: 'Design and development of responsive, SEO-friendly, high-performance websites.',
+            bugfix: 'Bug Fixing',
+            bugfix_desc: 'A specialized team to analyze and fix code, improve performance, and resolve security vulnerabilities.',
+            design: 'UI/UX & Brand Design',
+            design_desc: 'Design logos, visual identities, and user interfaces (UI/UX) that reflect your brand identity.',
+            mobile: 'Mobile Apps',
+            mobile_desc: 'Android (APK, AAB) and iOS (IPA) apps with the highest quality and performance standards.',
+            order: 'Order Service',
+            pricing_title: 'Pricing Plans',
+            pricing_sub: 'Choose the plan that fits your project, and get a custom quote based on your needs.',
+            web_pack: 'Web Development', per_project: '/ project',
+            web_p1: 'Full website design & development', web_p2: 'Professional logo',
+            web_p3: 'Basic SEO optimization', web_p4: '30 days technical support',
+            android_pack: 'Android Development',
+            android_p1: 'APK + AAB app', android_p2: 'UI/UX design',
+            android_p3: 'Logo & identity', android_p4: 'Google Play Store upload',
+            ios_pack: 'iOS Development',
+            ios_p1: 'Professional IPA app', ios_p2: 'Swift-compatible design',
+            ios_p3: 'Logo & identity', ios_p4: 'Post-launch support',
+            order_now: 'Order Now', popular: 'Most Popular',
+            custom_services: 'For custom services (design, fixes, etc.) contact us via email.',
+            news_title: 'Company News',
+            news_sub: 'Latest updates and upcoming apps',
+            view_all: 'View All',
+            live_now: 'Live Now',
+            new_app: 'New App',
+            date_main: 'July 16, 2026',
+            available: 'Available in all Syrian governorates',
+            downloads: '+5,000 downloads',
+            qashqish_desc: 'Qashqish is the first-of-its-kind app in Syria that allows you to buy and sell easily and securely, without the need for currency, as it relies on a barter and direct exchange system between users. Available in all Syrian governorates (Damascus, Aleppo, Homs, Latakia, Daraa, and more).',
+            f1: 'Buy & sell without currency – barter system',
+            f2: 'Secure with encryption technology',
+            f3: 'All Syrian governorates',
+            f4: 'Simple and easy interface',
+            f5: 'User ratings for trust',
+            f6: '24/7 technical support',
+            available_now: 'Available Now',
+            coming_soon_ios: 'Coming Soon on iOS',
+            download_app: 'Download App',
+            learn_more: 'Learn More',
+            ai_news: 'PONTE AI App',
+            date2: 'July 15, 2026',
+            ai_sidebar: 'PONTE SOFT\'s first AI app is in final development.',
+            developing_tag: 'In Development',
+            cloud_news: 'PONTE Cloud',
+            date3: 'July 12, 2026',
+            cloud_sidebar: 'Secure cloud storage with full encryption. Beta coming soon.',
+            cloud_tag: 'Cloud',
+            shop_news: 'PONTE Shop v2.0',
+            date4: 'July 10, 2026',
+            shop_sidebar: 'Major update to e-commerce platform with crypto payments.',
+            update_tag: 'Update',
+            important: 'Currently Important',
+            qashqish_tag: 'Buy & Sell in Syria',
+            qashqish_sidebar: 'The first barter app in Syria. Easy, secure, and currency-free. Available in all governorates.',
+            download_now: 'Download Now',
+            footer_desc: 'A leading software company providing innovative solutions for web development, apps, and design. We believe in technology that serves humanity.',
+            company: 'Company', services: 'Services', contact_us: 'Contact Us',
+            location: 'Syria, Damascus',
+            rights: 'All rights reserved.',
+            made_in: 'Made in Syria 🇸🇾',
+            android: 'Android Apps',
+            ios: 'iOS Apps'
+        }
+    };
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+        langLabel.textContent = lang === 'ar' ? 'عربي' : 'English';
+
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if (translations[lang] && translations[lang][key]) {
+                const children = el.querySelectorAll('i, .flag-stripes');
+                if (children.length > 0) {
+                    const textNodes = [];
+                    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+                    let node;
+                    while (node = walk.nextNode()) {
+                        if (node.parentElement && !node.parentElement.closest('i, .flag-stripes')) {
+                            textNodes.push(node);
+                        }
+                    }
+                    if (textNodes.length > 0) {
+                        textNodes[0].textContent = translations[lang][key];
+                    }
+                } else {
+                    el.textContent = translations[lang][key];
+                }
+            }
+        });
+    }
+
+    setLanguage(currentLang);
+
+    langToggle.addEventListener('click', () => {
+        const newLang = currentLang === 'ar' ? 'en' : 'ar';
+        setLanguage(newLang);
+    });
+</script>
+
+</body>
+</html>

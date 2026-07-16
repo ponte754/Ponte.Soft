@@ -1,2 +1,1 @@
-# Ponte.Soft
-الموقع الرسمي لشركة بونتي سوفت PonteSoft
+# --PONTE-SOFT.com
